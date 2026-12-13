@@ -1,79 +1,80 @@
-# Olist: анализ e-commerce
+# Olist: e-commerce analysis
 
-[Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce): 
-9 связанных таблиц, ~99 тыс. заказов за 2016-2018 годы. Файлы не хранятся в репозитории: скачайте их с Kaggle и положите в папку `data/`.
+[Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce):
+The dataset contains 9 related tables and approximately 99k orders from 2016 to 2018.
 
-## Допущения и подготовка данных
+## Assumptions and data preparation
 
-- Клиент определяется по `customer_unique_id` (`customer_id` уникален для каждого заказа).
-- Период анализа: 2017-01 — 2018-08. В 2016 году данных почти нет, конец периода неполный.
-- Выручка считается только по заказам со статусом `delivered`, без стоимости доставки. Суммы в бразильских реалах (R$).
-- Если у заказа несколько отзывов, используется последний.
-- Позиции заказа агрегируются до уровня заказа перед JOIN, чтобы не задваивать выручку.
+- Customers are identified by `customer_unique_id`, bc `customer_id` is unique for each order.
+- Analysis period: 2017-01 - 2018-08. There is very little data for 2016, and the final month of the dataset is incomplite
+- Revenue includes only orders with 'delivered' status, excludes delivery fees. Currency is Brazilian reais (R$)
+- If an order has several reviews, only the latest review is used
+- Order items are aggregated at the order level before joining the tables to avoid double counting revenue
 
-## Ключевые выводы
+## Key findings
 
-### 1. Клиенты почти не возвращаются
+### 1. Most customers are do not return
 
-Из 93 104 клиентов только **3,0%** сделали 2 и более заказов. Маркетплейс живёт за счёт привлечения новых покупателей, а не повторных продаж. 
-**Рекомендация:** запустить email-реактивацию и программу лояльности в первые 1-2 месяца после покупки, пока клиент не забыл о магазине.
+Out of 93 104 customers only **3,0%** made 2 or more orders. The marketplace depends mainly on new customers rather than repeat purchases
+
+**Recommendations:** Start sending follow up emails, and offer a loyalty program within the first 1-2 months after purchase, while the shopping experience is still fresh in the customers mind
 
 ![Удержание по когортам](https://github.com/ttgzhnm/olist-ecommerce-analysis/blob/main/reports/cohort_retention.png)
 
-### 2. Опоздание доставки сильно бьёт по оценкам
+### 2. Late deliveries have strong impact on customer ratings
 
-Опоздали **8,1%** заказов. Средняя оценка при опоздании **2,57** против **4,29** вовремя (Манн-Уитни, p < 0,001, rank-biserial = −0,55, сильный эффект). Чем дольше доставка, тем ниже оценка, но связь умеренная (Спирмен ρ = −0,23). 
-**Рекомендация:** точнее оценивать сроки доставки и закладывать запас, а проблемные направления отслеживать отдельно: честный срок «5-7 дней» лучше обещанных «3» с опозданием.
+**8,1%** of orders were delivered late. The average review score for late orders was **2,57** compared to **4,29** for delivered on time.
 
+**Recommendations:** Improve delivery time estimates and include a time buffer. Track regions with frequent delays separately, and an honest estimate "5-7 days" is better than promising "3 days" and delivering late
 ![Оценка по задержке](https://github.com/ttgzhnm/olist-ecommerce-analysis/blob/main/reports/score_by_delay.png)
 
-### 3. Black Friday даёт всплеск x5
+### 3. Black Friday increased daily revenue by x5.2 times
 
-24.11.2017 выручка составила **R$ 149 917**, что в **5,2 раза** выше среднего дня ноября (R$ 28 891). Ноябрь 2017 стал пиковым месяцем: R$ 987 765. 
-**Рекомендация:** готовить склад, логистику и поддержку к распродажам заранее, так как при всплеске растёт риск опозданий (см. вывод 2).
+On 24.11.2017 daily revenue reached  **R$ 149 917**, which was **5,2 times** higher average daily revenue in november (R$ 28 891). November 2017 was also highest-revenue month - R$ 987 765.
+
+**Recommendations:** prepare storge, logistics and customer support team for major sales beforehand, bc sharp increase in orders can also increase the risk of delivery delays
 
 ![Динамика продаж](https://github.com/ttgzhnm/olist-ecommerce-analysis/blob/main/reports/sales_monthly.png)
 
-### 4. Выручка сконцентрирована в небольшом числе категорий
+### 4. Most revenue comes from small number of product categories
 
-**17 из 71** категорий дают 80% выручки. Лидеры: `health_beauty`, `watches_gifts`, `bed_bath_table`. 
-**Рекомендация:** сфокусировать маркетинг и ассортиментные акции на этих категориях, а длинный хвост оценивать по марже.
+**17 out 71** product categories account for 80% of total revenue. Bestsellers: `health_beauty`, `watches_gifts`, `bed_bath_table`.
 
-### 5. География: деньги сосредоточены на юго-востоке
+**Recommendations:** Focus marketing campaigns and product promotions on the top performing categories. (for less popular categories, evaluate profitability before investing more in them)
 
-На штат **SP** приходится **38,4%** выручки, а на три штата (SP, RJ, MG) вместе **63,4%**. Самый крупный после SP штат RJ даёт R$ 1,75 млн против R$ 5,06 млн у SP. 
-**Рекомендация:** улучшать логистику и склады в топ-штатах, а для остальных регионов проверять, не теряются ли продажи из-за сроков доставки.
+https://github.com/ttgzhnm/olist-ecommerce-analysis/blob/main/reports/category_trend.png 
 
-### 6. Платежи: кредитка и рассрочка
+### 5. Geography: most revenue comes from Southeast Brazil
 
-Кредитные карты составляют **78,5%** суммы платежей, boleto **18,0%**, ваучеры 2,2%, дебетовые карты 1,4%. **66,8%** платежей по кредитке идут в рассрочку (2+ платежа). 
-**Рекомендация:** сохранить и продвигать рассрочку, она явно важна для покупателей, а для boleto упростить оплату, чтобы не терять заказы на этапе оплаты.
+State **SP** accounts for **38,4%** of total revenue. Together SP, RJ and MG account for **63,4%**. RJ (Rio de Janeiro) the second largest state by revenue generates R$ 1,75 million, compared to R$ 5,06 million in SP.
 
-## Статистика
+**Recommendations:** improve logistics and warehouse operations in top performing states. In other regions investigate long delivery times may be causing lost sales
 
-| Вопрос | Метод | Результат | Размер эффекта |
-|---|---|---|---|
-| Оценки при опоздании и в срок | Манн-Уитни | p < 0,001 | rank-biserial = −0,55 (большой) |
-| Время доставки и оценка | Спирмен | ρ = −0,23, p < 0,001 | слабая-умеренная связь |
-| Стоимость заказа по штатам | Краскел-Уоллис | p < 0,001 | ε² = 0,008 (ничтожный) |
-| Доля опозданий SP и остальные | Хи-квадрат | p < 0,001 | V Крамера = 0,069 (малый) |
+https://github.com/ttgzhnm/olist-ecommerce-analysis/blob/main/reports/states_revenue.png
 
-На больших выборках p-value почти всегда мал, поэтому выводы строятся на размере эффекта. Он большой только у связи опоздания с оценкой. Различия стоимости заказа между штатами и доли опозданий SP против остальных статистически значимы, но практически малы.
+### 6. Payment: credit card and installment
 
-## Структура проекта
+Credit cards account for **78,5%** of the total payment amount, followed by boleto (18,0%), vouchers (2,2%), debit cards  (1,4%).
+**66,8%**of credit payments are split into two or more installments
+
+**Recommendations:** Keep offering installment payments, as they are clearly important to customers. Make the boleto process easier to avoid losing customers during checkout
+
+https://github.com/ttgzhnm/olist-ecommerce-analysis/blob/main/reports/installments_aov.png
+
+## Project structure
 
 ```
-src/       код анализа (запускать по порядку 01 → 08)
-reports/   графики
-data/      CSV-файлы (не в репозитории)
+src/       analysis scripts (run in order 01 → 08)
+reports/   visualizations
+data/      CSV-files (not included in repo)
 ```
 
-## Как запустить
+## How to run
 
 ```bash
 git clone https://github.com/ttgzhnm/olist-ecommerce-analysis.git
 cd olist-ecommerce-analysis
 pip install -r requirements.txt
-# положите CSV из Kaggle в папку data/
+# Download the CSV files from kaggle and place them in the data/ folder
 python src/01_quality.py
 ```
