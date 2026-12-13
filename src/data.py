@@ -1,12 +1,13 @@
-import os
+from pathlib import Path
 import pandas as pd
 
-FOLDER = "/Users/toqash/PyCharmMiscProject/pet project"
-REPORTS = os.path.join(FOLDER, "../reports")
-os.makedirs(REPORTS, exist_ok=True)
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+REPORTS = ROOT / "reports"
+REPORTS.mkdir(exist_ok=True)
 
 def read(name, **kw):
-    return pd.read_csv(os.path.join(FOLDER, name), **kw)
+    return pd.read_csv(DATA / name, **kw)
 
 orders = read("olist_orders_dataset.csv", parse_dates=[
     "order_purchase_timestamp", "order_approved_at",
