@@ -42,7 +42,7 @@ On 24.11.2017 daily revenue reached  **R$ 149 917**, which was **5,2 times** hig
 
 **Recommendations:** Focus marketing campaigns and product promotions on the top performing categories. (for less popular categories, evaluate profitability before investing more in them)
 
-https://github.com/ttgzhnm/olist-ecommerce-analysis/blob/main/reports/category_trend.png 
+![Most revenue comes from small number of product categories](https://github.com/ttgzhnm/olist-ecommerce-analysis/blob/main/reports/category_trend.png)
 
 ### 5. Geography: most revenue comes from Southeast Brazil
 
@@ -50,7 +50,7 @@ State **SP** accounts for **38,4%** of total revenue. Together SP, RJ and MG acc
 
 **Recommendations:** improve logistics and warehouse operations in top performing states. In other regions investigate long delivery times may be causing lost sales
 
-https://github.com/ttgzhnm/olist-ecommerce-analysis/blob/main/reports/states_revenue.png
+![Geography](https://github.com/ttgzhnm/olist-ecommerce-analysis/blob/main/reports/states_revenue.png)
 
 ### 6. Payment: credit card and installment
 
@@ -59,7 +59,7 @@ Credit cards account for **78,5%** of the total payment amount, followed by bole
 
 **Recommendations:** Keep offering installment payments, as they are clearly important to customers. Make the boleto process easier to avoid losing customers during checkout
 
-https://github.com/ttgzhnm/olist-ecommerce-analysis/blob/main/reports/installments_aov.png
+![Payment](https://github.com/ttgzhnm/olist-ecommerce-analysis/blob/main/reports/installments_aov.png)
 
 ## Project structure
 
