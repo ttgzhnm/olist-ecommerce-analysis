@@ -55,7 +55,7 @@ State **SP** accounts for **38,4%** of total revenue. Together SP, RJ and MG acc
 ### 6. Payment: credit card and installment
 
 Credit cards account for **78,5%** of the total payment amount, followed by boleto (18,0%), vouchers (2,2%), debit cards  (1,4%).
-**66,8%**of credit payments are split into two or more installments
+**66,8%** of credit payments are split into two or more installments
 
 **Recommendations:** Keep offering installment payments, as they are clearly important to customers. Make the boleto process easier to avoid losing customers during checkout
 
