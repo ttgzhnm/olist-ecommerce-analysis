@@ -15,7 +15,7 @@ The dataset contains 9 related tables and approximately 99k orders from 2016 to 
 
 ### 1. Most customers do not return
 
-Out of 93 104 customers only **3,0%** made 2 or more orders. The marketplace depends mainly on new customers rather than repeat purchases
+Out of 93,096 customers only **3,0%** made 2 or more orders. The marketplace depends mainly on new customers rather than repeat purchases
 
 **Recommendations:** Start sending follow up emails, and offer a loyalty program within the first 1-2 months after purchase, while the shopping experience is still fresh in the customers mind
 
