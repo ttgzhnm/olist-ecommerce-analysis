@@ -3,7 +3,7 @@ from mart import *
 m = mart_d.groupby("purchase_month").agg(
     orders=("order_id", "nunique"),
     customers=("customer_unique_id", "nunique"),
-    revenue=("order_total", "sum"))
+    revenue=("revenue", "sum"))
 m["aov"] = m.revenue / m.orders
 m["revenue_mom"] = m.revenue.pct_change()
 m["revenue_yoy"] = m.revenue.pct_change(12)
@@ -32,8 +32,18 @@ sns.heatmap(pv, cmap="YlOrRd")
 plt.title("Когда покупают: день недели x час")
 save("heatmap_weekday_hour"); plt.show()
 
-# Black Friday 2017 (24 ноября)
-bf = mart_d[mart_d.order_purchase_timestamp.between("2017-11-15", "2017-11-30")]
-bf.groupby(bf.order_purchase_timestamp.dt.date).order_id.count().plot(
-    marker="o", title="Заказы по дням, ноябрь 2017", rot=45)
+# Black Friday 2017 (24 ноября): выручка по дням ноября
+nov = mart_d[mart_d.purchase_month == pd.Period("2017-11")]
+daily = nov.groupby(nov.order_purchase_timestamp.dt.normalize()).revenue.sum()
+bf_day = pd.Timestamp("2017-11-24")
+bf = daily[bf_day]
+avg_all = daily.mean()                      # среднее по всем дням ноября
+avg_rest = daily.drop(bf_day).mean()        # среднее по остальным дням ноября
+print(f"\nBlack Friday {bf_day.date()}: R$ {bf:,.0f}")
+print(f"Среднее за день, весь ноябрь:        R$ {avg_all:,.0f}  (x{bf / avg_all:.1f})")
+print(f"Среднее за день, ноябрь без BF:      R$ {avg_rest:,.0f}  (x{bf / avg_rest:.1f})")
+print(f"Выручка за ноябрь 2017:              R$ {daily.sum():,.0f}")
+
+daily.loc["2017-11-15":"2017-11-30"].plot(
+    marker="o", title="Выручка по дням, ноябрь 2017", rot=45)
 save("black_friday"); plt.show()
