@@ -2,12 +2,21 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA = ROOT / "data"
 REPORTS = ROOT / "reports"
 REPORTS.mkdir(exist_ok=True)
 
+# CSV могут лежать в папке data/ или прямо в корне проекта (рядом с src/)
+DATA = ROOT / "data"
+if not (DATA / "olist_orders_dataset.csv").exists():
+    DATA = ROOT
+if not (DATA / "olist_orders_dataset.csv").exists():
+    raise FileNotFoundError(
+        f"Не найден olist_orders_dataset.csv ни в {ROOT / 'data'}, ни в {ROOT}")
+
+
 def read(name, **kw):
     return pd.read_csv(DATA / name, **kw)
+
 
 orders = read("olist_orders_dataset.csv", parse_dates=[
     "order_purchase_timestamp", "order_approved_at",
