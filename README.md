@@ -38,7 +38,7 @@ On 24.11.2017 daily revenue reached R$ 149 917, which was 5,2 times higher than 
 
 ### 4. Most revenue comes from small number of product categories
 
-**17 out 71** product categories account for 80% of total revenue. Bestsellers: `health_beauty`, `watches_gifts`, `bed_bath_table`.
+**17 out 73** product categories account for 80% of total revenue. Bestsellers: `health_beauty`, `watches_gifts`, `bed_bath_table`.
 
 **Recommendations:** Focus marketing campaigns and product promotions on the top performing categories. (for less popular categories, evaluate profitability before investing more in them)
 
