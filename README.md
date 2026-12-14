@@ -23,14 +23,14 @@ Out of 93 104 customers only **3,0%** made 2 or more orders. The marketplace dep
 
 ### 2. Late deliveries have strong impact on customer ratings
 
-**8,1%** of orders were delivered late. The average review score for late orders was **2,57** compared to **4,29** for delivered on time.
+6,8% of orders were delivered late. The average review score for late orders was 2,27 compared to 4,29 for delivered on time.
 
 **Recommendations:** Improve delivery time estimates and include a time buffer. Track regions with frequent delays separately, and an honest estimate "5-7 days" is better than promising "3 days" and delivering late
 ![Оценка по задержке](https://github.com/ttgzhnm/olist-ecommerce-analysis/blob/main/reports/score_by_delay.png)
 
 ### 3. Black Friday increased daily revenue by x5.2 times
 
-On 24.11.2017 daily revenue reached  **R$ 149 917**, which was **5,2 times** higher average daily revenue in november (R$ 28 891). November 2017 was also highest-revenue month - R$ 987 765.
+On 24.11.2017 daily revenue reached R$ 149 917, which was 5,2 times higher than the average daily revenue on other days of November (R$ 28 887). November 2017 was also the highest-revenue month - R$ 987 648.
 
 **Recommendations:** prepare storge, logistics and customer support team for major sales beforehand, bc sharp increase in orders can also increase the risk of delivery delays
 
