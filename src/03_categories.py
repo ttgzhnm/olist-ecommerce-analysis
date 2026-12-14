@@ -1,6 +1,9 @@
 from mart import *
 
-cat = items_full.groupby("category").agg(
+# категории без названия (unknown) в анализе категорий не участвуют
+ic = items_full[items_full.category != "unknown"]
+
+cat = ic.groupby("category").agg(
     orders=("order_id", "nunique"),
     revenue=("price", "sum"),
     avg_price=("price", "mean")).sort_values("revenue", ascending=False)
@@ -36,7 +39,7 @@ print(f"Продавцов всего: {len(sel)}; "
 
 # тренд топ-5 категорий во времени
 top5 = cat.index[:5]
-t = (items_full[items_full.category.isin(top5)]
+t = (ic[ic.category.isin(top5)]
      .pivot_table(index="purchase_month", columns="category", values="price", aggfunc="sum"))
 t.index = t.index.astype(str)
 t.plot(title="Выручка топ-5 категорий по месяцам", rot=60)
