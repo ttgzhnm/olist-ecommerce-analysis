@@ -1,8 +1,10 @@
 from mart import *
+import duckdb
 
 # --- 5.1 повторные покупки
 per_cust = mart_d.groupby("customer_unique_id").order_id.nunique()
 print(per_cust.value_counts().sort_index())
+print(f"Клиентов всего: {len(per_cust):,}")
 print(f"Доля клиентов с 2+ заказами: {(per_cust >= 2).mean():.1%}")
 
 # --- 5.2 RFM
@@ -10,7 +12,7 @@ snap = mart_d.order_purchase_timestamp.max() + pd.Timedelta(days=1)
 rfm = mart_d.groupby("customer_unique_id").agg(
     recency=("order_purchase_timestamp", lambda x: (snap - x.max()).days),
     frequency=("order_id", "nunique"),
-    monetary=("order_total", "sum"))
+    monetary=("revenue", "sum"))
 
 rfm["R"] = pd.qcut(rfm.recency, 5, labels=[5, 4, 3, 2, 1]).astype(int)
 rfm["M"] = pd.qcut(rfm.monetary, 5, labels=[1, 2, 3, 4, 5]).astype(int)
@@ -52,12 +54,15 @@ sns.heatmap(retention.iloc[:, :12], annot=True, fmt=".1%", cmap="Blues", vmax=0.
 plt.title("Удержание по когортам (доля вернувшихся клиентов)")
 save("cohort_retention"); plt.show()
 
-import duckdb
+# --- то же самое на SQL (DuckDB)
+# в DuckDB передаём только простые колонки: тип Period из pandas он не понимает
+cust = mart_d[["customer_unique_id", "order_id", "order_purchase_timestamp"]]
+
 q = """
 WITH f AS (
   SELECT customer_unique_id, order_id,
          date_trunc('month', order_purchase_timestamp) AS m
-  FROM mart_d
+  FROM cust
 ), c AS (
   SELECT *, MIN(m) OVER (PARTITION BY customer_unique_id) AS cohort FROM f
 )
